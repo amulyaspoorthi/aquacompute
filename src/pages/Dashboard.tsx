@@ -8,8 +8,10 @@ import ShareDonutChart from "../ui/ShareDonutChart";
 import KnowledgeList from "../ui/KnowledgeList";
 import CtaCard from "../ui/CtaCard";
 import { colors } from "../ui/tokens";
-import { useScenario } from "../mocks/ScenarioMock"; // SWAP to "../state/ScenarioContext" when P1 pushes
-import { assumptions, clusters, treatedWaterSavings, type Range } from "../mocks/mockData"; // SWAP to "../engine" and "../data" later
+import { useScenario } from "../state/ScenarioContext";
+import { assumptions, clusters } from "../data";
+import { treatedWaterSavings } from "../engine";
+import type { Range } from "../types";
 
 // Whole numbers with Indian digit grouping, e.g. 1,818
 const fmt = (n: number) => Math.round(n).toLocaleString("en-IN");
@@ -117,7 +119,7 @@ export default function Dashboard() {
               <span className="font-bold">{fmt(savings.savedLitresPerYear.base / 1_000_000)}</span> million L per year
             </li>
             <li style={{ color: colors.muted }}>
-              About {(savings.pctOfDeficit.base * 100).toFixed(1)}% of the deficit (small context)
+              About {savings.pctOfDeficit.base.toFixed(1)}% of the deficit (small context)
             </li>
           </ul>
 

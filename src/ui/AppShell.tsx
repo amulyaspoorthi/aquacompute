@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useState, type ReactNode } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Snowflake,
@@ -10,7 +10,7 @@ import {
   Droplets,
   type LucideIcon,
 } from "lucide-react";
-import { useScenario } from "../mocks/ScenarioMock"; // SWAP to "../state/ScenarioContext" when P1 pushes
+import { useScenario } from "../state/ScenarioContext";
 import SourcesModal from "./SourcesModal";
 import { colors } from "./tokens";
 
@@ -49,7 +49,7 @@ const methodNames: Record<string, string> = {
   "closed-loop": "Closed-loop",
 };
 
-export default function AppShell() {
+export default function AppShell({ children }: { children: ReactNode }) {
   const { scenario, reset } = useScenario();
   const { pathname } = useLocation();
   const [sourcesOpen, setSourcesOpen] = useState(false);
@@ -161,7 +161,7 @@ export default function AppShell() {
 
         {/* Page content */}
         <main className="flex-1 px-4 pb-10 pt-2 sm:px-8">
-          <Outlet />
+                    {children}
         </main>
       </div>
 
