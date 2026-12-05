@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
-import { Scale, Droplets, Home, Zap } from "lucide-react";
+import { Scale, Droplets, Home, Zap, Snowflake, MapPinned } from "lucide-react";
 import KpiCard from "../ui/KpiCard";
+import Panel from "../ui/Panel";
 import BaselineCaveat from "../ui/BaselineCaveat";
+import ClusterBarChart from "../ui/ClusterBarChart";
+import ShareDonutChart from "../ui/ShareDonutChart";
+import KnowledgeList from "../ui/KnowledgeList";
+import CtaCard from "../ui/CtaCard";
 import { colors } from "../ui/tokens";
 import { useScenario } from "../mocks/ScenarioMock"; // SWAP to "../state/ScenarioContext" when P1 pushes
 import { assumptions, clusters, treatedWaterSavings, type Range } from "../mocks/mockData"; // SWAP to "../engine" and "../data" later
@@ -24,13 +29,13 @@ function totalBaseline(): Range {
 export default function Dashboard() {
   const { scenario, update } = useScenario();
 
-  // KPI 3: top-down savings (existing clusters mode)
+  // Top-down savings (existing clusters mode)
   const savings = treatedWaterSavings(totalBaseline(), scenario.treatedSharePct);
 
-  // KPI 1: deficit as a share of the requirement (about 19%)
+  // Deficit as a share of the requirement (about 19%)
   const deficitPct = (assumptions.bengaluruDeficitMLD / assumptions.bengaluruRequirementMLD) * 100;
 
-  // KPI 4: the Optimizer's choice. Nothing is selected yet, so we show an empty state.
+  // The Optimizer's choice. Nothing is selected yet, so we show an empty state.
   const hasOption = scenario.selectedOptionKey !== null;
 
   return (
@@ -145,7 +150,9 @@ export default function Dashboard() {
           label="The trade-off"
           value={null}
           accent="amber"
-          emptyText={hasOption ? "Option selected. Trade-off numbers appear once the engine is connected." : "Run the Cooling Optimizer"}
+          emptyText={
+            hasOption ? "Option selected. Trade-off numbers appear once the engine is connected." : "Run the Cooling Optimizer"
+          }
           referenceText="Extra or less electricity and CO2 versus evaporative + freshwater"
           delay={0.15}
         >
@@ -157,6 +164,58 @@ export default function Dashboard() {
             Open Cooling Optimizer
           </Link>
         </KpiCard>
+      </div>
+
+      {/* Chart row */}
+      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+        <ClusterBarChart
+          delay={0.2}
+          data={clusters.map((c) => ({
+            name: c.name,
+            low: c.baselineKLD.low,
+            base: c.baselineKLD.base,
+            high: c.baselineKLD.high,
+          }))}
+        />
+        <ShareDonutChart delay={0.25} baselineKLD={totalBaseline().base} treatedSharePct={scenario.treatedSharePct} />
+      </div>
+
+      {/* Context + honesty row */}
+      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+        <Panel title="National context" subtitle="Data-centre cooling-water demand" delay={0.3}>
+          <p className="text-2xl font-extrabold sm:text-3xl" style={{ color: colors.text }}>
+            ~150 billion L now to ~358 billion L by 2030
+          </p>
+          <p className="mt-2 text-sm" style={{ color: colors.muted }}>
+            National projection, TERI. A projection, not a measurement. It is not the same as our ~358 million L/yr
+            example on the Freshwater demand avoided card (million, not billion).
+          </p>
+        </Panel>
+        <KnowledgeList delay={0.35} />
+      </div>
+
+      {/* Call-to-action row */}
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <CtaCard
+          to="/cooling"
+          icon={Snowflake}
+          title="Cooling Optimizer"
+          teaserValue="8 options compared"
+          teaserText="4 cooling methods x 2 water sources, ranked for a hypothetical new facility"
+          buttonLabel="Open the optimizer"
+          accent="blue"
+          delay={0.4}
+        />
+        <CtaCard
+          to="/water-finder"
+          icon={MapPinned}
+          title="Water Finder"
+          teaserValue={`${((savings.savedKLD.base / 1000 / 60) * 100).toFixed(1)}% of Hoskote's 60 MLD`}
+          teaserText={`The ${scenario.treatedSharePct}% switch, as a share of the proposed Hoskote supply (a proposal, not verified spare water)`}
+          buttonLabel="Open the map"
+          accent="green"
+          delay={0.45}
+        />
       </div>
     </div>
   );
