@@ -1,5 +1,8 @@
+import { useEffect } from "react";
 import { InputsPanel } from "../features/cooling/InputsPanel";
 import { KpiRow } from "../features/cooling/KpiRow";
+import { OptionCards } from "../features/cooling/OptionCards";
+import { RecommendationBox } from "../features/cooling/RecommendationBox";
 import { evaluateOptions, rankOptions, useScenario } from "../features/cooling/imports";
 
 export default function CoolingOptimizer() {
@@ -7,7 +10,17 @@ export default function CoolingOptimizer() {
 
   // 4 cooling methods x 2 water sources, then rank the feasible ones
   const results = evaluateOptions(scenario);
-  const { recommendation } = rankOptions(results, scenario.priority);
+  const { ranked, recommendation, explanation } = rankOptions(results, scenario.priority);
+  const recKey = recommendation ? recommendation.key : null;
+
+  // Share the recommended option with the Dashboard and Water Finder (only write when it changed)
+  useEffect(() => {
+    if (scenario.selectedOptionKey !== recKey) update({ selectedOptionKey: recKey });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recKey, scenario.selectedOptionKey]);
+
+  // TEMPORARY: replace with navigate("/water-finder") once P1's router exists
+  const goToWaterFinder = () => alert("Water Finder is not connected yet");
 
   return (
     <div className="space-y-4">
@@ -21,7 +34,9 @@ export default function CoolingOptimizer() {
         <InputsPanel scenario={scenario} update={update} />
         <div className="space-y-4">
           <KpiRow option={recommendation} />
-          {/* Step 3 (option cards), 4 (recommendation), 5 (charts) go here */}
+          <RecommendationBox recommendation={recommendation} explanation={explanation} onEvaluateTreated={goToWaterFinder} />
+          <OptionCards options={ranked} recommendedKey={recKey} capMLD={scenario.freshwaterCapMLD} />
+          {/* Step 5 (charts, "Why isn't everyone doing this?") goes here */}
         </div>
       </div>
     </div>

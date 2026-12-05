@@ -108,3 +108,17 @@ export function rankOptions(results: OptionResult[], priority: Scenario["priorit
     explanation: { benefit: "(mock)", tradeoff: "(mock)", whyItWon: "(mock)", whatChangesWithPriority: "(mock)" },
   };
 }
+
+// WUE policy band in L/kWh, as reported in news coverage (UNVERIFIED)
+const WUE_BAND = { min: 0.7, max: 1.3 };
+
+export function wueBandStatus(wue: number): "below" | "inside" | "above" {
+  if (wue < WUE_BAND.min) return "below";
+  if (wue > WUE_BAND.max) return "above";
+  return "inside";
+}
+
+// True when the option uses no on-site water
+export function isZeroWater(wue: number): boolean {
+  return wue === 0;
+}
