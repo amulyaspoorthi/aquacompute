@@ -4,7 +4,8 @@ import { KpiRow } from "../features/cooling/KpiRow";
 import { OptionCards } from "../features/cooling/OptionCards";
 import { RecommendationBox } from "../features/cooling/RecommendationBox";
 import { evaluateOptions, rankOptions, useScenario } from "../features/cooling/imports";
-
+import { OptionCharts } from "../features/cooling/Charts";
+import { HowWeCalculated, WhyNotPanel } from "../features/cooling/InfoPanels";
 export default function CoolingOptimizer() {
   const { scenario, update } = useScenario(); // called once, passed down as props
 
@@ -36,7 +37,9 @@ export default function CoolingOptimizer() {
           <KpiRow option={recommendation} />
           <RecommendationBox recommendation={recommendation} explanation={explanation} onEvaluateTreated={goToWaterFinder} />
           <OptionCards options={ranked} recommendedKey={recKey} capMLD={scenario.freshwaterCapMLD} />
-          {/* Step 5 (charts, "Why isn't everyone doing this?") goes here */}
+          <OptionCharts options={ranked} />
+          <WhyNotPanel />
+          <HowWeCalculated />
         </div>
       </div>
     </div>
