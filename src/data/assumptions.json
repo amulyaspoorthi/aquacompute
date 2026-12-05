@@ -1,0 +1,27 @@
+{
+  "litresPerPersonPerDay": 135,
+  "personsPerHousehold": 4,
+  "bengaluruDeficitMLD": 500,
+  "bengaluruRequirementMLD": 2600,
+  "gridEmissionFactorTCO2PerMWh": 0.675,
+  "wueBand": { "min": 0.7, "max": 1.3 },
+  "baselineKLD": 1964,
+  "baselineCaveat": "1,964 KLD is the peak figure for 12 BWSSB-linked centres, not all data-centre use in Bengaluru. The split across clusters is our assumption.",
+  "treatedPumpingOverheadPct": 2,
+  "defaultTariffRsPerKWh": 8,
+  "defaultFreshwaterRsPerKL": 90,
+  "defaultTreatedRsPerKL": 40,
+  "incentives": [
+    { "id": "treated-water", "label": "Treated-water charge reimbursement (reported cap)", "capLakhPerYear": 8, "verified": false },
+    { "id": "wue-linked", "label": "WUE-linked reimbursement for WUE 0.7-1.3 L/kWh (reported cap)", "capLakhPerYear": 30, "verified": false }
+  ],
+  "notes": [
+    { "id": "baseline", "label": "Baseline 1,964 KLD, assumed entirely freshwater", "source": "Team brief (original source TODO)", "verified": false },
+    { "id": "household", "label": "135 L per person per day, 4 persons per household", "source": "To be verified", "verified": false },
+    { "id": "deficit", "label": "Shortfall ~500 MLD against ~2,600 MLD requirement", "source": "Team brief (original source TODO)", "verified": false },
+    { "id": "grid", "label": "Grid emission factor 0.675 tCO2/MWh", "source": "CEA, 2025-26 (link TODO)", "verified": false },
+    { "id": "policy", "label": "WUE band and incentive caps", "source": "News coverage of Karnataka Sustainable Data Centre Policy 2026-2031", "verified": false },
+    { "id": "prices", "label": "Electricity tariff and water prices", "source": "PLACEHOLDER", "verified": false },
+    { "id": "pumping", "label": "Treated-water pumping overhead 2%", "source": "PLACEHOLDER", "verified": false }
+  ]
+}
