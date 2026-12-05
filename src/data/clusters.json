@@ -1,0 +1,44 @@
+[
+  {
+    "id": "whitefield",
+    "name": "Whitefield",
+    "lat": 12.9698,
+    "lng": 77.75,
+    "estCapacityMW": 120,
+    "avgLoadPct": 0.7,
+    "assumedCoolingMix": { "evaporative": 0.6, "air-cooled": 0.3, "adiabatic": 0.1, "closed-loop": 0 },
+    "baselineKLD": { "low": 800, "base": 1000, "high": 1200 },
+    "stressLevel": "very-high",
+    "note": "TODO: check if 120 MW is total capacity or IT load. Water split (+/-20%), load, cooling mix and stress level are our assumptions.",
+    "verified": false,
+    "sources": ["Team brief: 7 major facilities, ~120 MW (original source to be added)"]
+  },
+  {
+    "id": "electronic-city",
+    "name": "Electronic City",
+    "lat": 12.8452,
+    "lng": 77.6602,
+    "estCapacityMW": 60,
+    "avgLoadPct": 0.7,
+    "assumedCoolingMix": { "evaporative": 0.5, "air-cooled": 0.4, "adiabatic": 0.1, "closed-loop": 0 },
+    "baselineKLD": { "low": 480, "base": 600, "high": 720 },
+    "stressLevel": "high",
+    "note": "TODO: MW is a PLACEHOLDER. Water split (+/-20%), load, cooling mix and stress level are our assumptions.",
+    "verified": false,
+    "sources": ["Placeholder, no source yet"]
+  },
+  {
+    "id": "devanahalli",
+    "name": "Devanahalli",
+    "lat": 13.2437,
+    "lng": 77.713,
+    "estCapacityMW": 40,
+    "avgLoadPct": 0.7,
+    "assumedCoolingMix": { "evaporative": 0.4, "air-cooled": 0.4, "adiabatic": 0.2, "closed-loop": 0 },
+    "baselineKLD": { "low": 291.2, "base": 364, "high": 436.8 },
+    "stressLevel": "high",
+    "note": "TODO: MW is a PLACEHOLDER. Water split (+/-20%), load, cooling mix and stress level are our assumptions.",
+    "verified": false,
+    "sources": ["Placeholder, no source yet"]
+  }
+]

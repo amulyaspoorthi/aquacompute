@@ -1,5 +1,6 @@
 // One shared scenario for all pages. Owner: P1.
 import { createContext, useContext, useState, type ReactNode } from 'react'
+import { assumptions } from '../data'
 import type { Scenario, ScenarioContextValue } from '../types'
 
 const defaultScenario: Scenario = {
@@ -10,10 +11,10 @@ const defaultScenario: Scenario = {
   freshwaterCapMLD: null,
   priority: 'water',
   liquidReady: false,
-  // PLACEHOLDER prices, not sourced. Step 4 moves them to assumptions.json
-  tariffRsPerKWh: 8,
-  freshwaterRsPerKL: 90,
-  treatedRsPerKL: 40,
+  // PLACEHOLDER prices from assumptions.json
+  tariffRsPerKWh: assumptions.defaultTariffRsPerKWh,
+  freshwaterRsPerKL: assumptions.defaultFreshwaterRsPerKL,
+  treatedRsPerKL: assumptions.defaultTreatedRsPerKL,
   selectedPlantId: null,
   assumedTreatedSupplyMLD: null,
   treatedSharePct: 50,

@@ -1,0 +1,9 @@
+[
+  {"id": "hoskote-proposal", "name": "Hoskote proposal", "lat": 13.0707, "lng": 77.7981, "capacityMLD": 60, "status": "proposed", "treatmentLevel": "secondary", "spareMLD": null, "verified": false, "sources": ["Team brief: 60 MLD secondary-treated proposal (original source and location TODO)"]},
+  {"id": "placeholder-w1", "name": "Placeholder STP W1", "lat": 12.956, "lng": 77.735, "capacityMLD": 20, "status": "existing", "treatmentLevel": "TODO: treatment level unknown", "spareMLD": null, "verified": false, "sources": ["Placeholder, not a real plant record"]},
+  {"id": "placeholder-w2", "name": "Placeholder STP W2", "lat": 12.99, "lng": 77.72, "capacityMLD": 10, "status": "existing", "treatmentLevel": "TODO: treatment level unknown", "spareMLD": null, "verified": false, "sources": ["Placeholder, not a real plant record"]},
+  {"id": "placeholder-e1", "name": "Placeholder STP E1", "lat": 12.86, "lng": 77.65, "capacityMLD": 15, "status": "existing", "treatmentLevel": "TODO: treatment level unknown", "spareMLD": null, "verified": false, "sources": ["Placeholder, not a real plant record"]},
+  {"id": "placeholder-e2", "name": "Placeholder STP E2", "lat": 12.83, "lng": 77.68, "capacityMLD": 0.5, "status": "existing", "treatmentLevel": "TODO: treatment level unknown", "spareMLD": null, "verified": false, "sources": ["Placeholder, not a real plant record"]},
+  {"id": "placeholder-d1", "name": "Placeholder STP D1", "lat": 13.23, "lng": 77.7, "capacityMLD": 5, "status": "existing", "treatmentLevel": "TODO: treatment level unknown", "spareMLD": null, "verified": false, "sources": ["Placeholder, not a real plant record"]},
+  {"id": "placeholder-d2", "name": "Placeholder STP D2", "lat": 13.2, "lng": 77.72, "capacityMLD": 12, "status": "proposed", "treatmentLevel": "TODO: treatment level unknown", "spareMLD": null, "verified": false, "sources": ["Placeholder, not a real plant record"]}
+]
