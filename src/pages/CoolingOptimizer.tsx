@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { InputsPanel } from "../features/cooling/InputsPanel";
 import { KpiRow } from "../features/cooling/KpiRow";
-
-import { OptionCharts } from "../features/cooling/Charts";
+import { OptionCards } from "../features/cooling/OptionCards";
 import { HowWeCalculated, WhyNotPanel } from "../features/cooling/InfoPanels";
 import { RecommendationBox } from "../features/cooling/RecommendationBox";
 import { evaluateOptions, rankOptions, useScenario } from "../features/cooling/imports";
@@ -37,8 +36,7 @@ export default function CoolingOptimizer() {
         <div className="space-y-4">
           <KpiRow option={recommendation} />
           <RecommendationBox recommendation={recommendation} explanation={explanation} onEvaluateTreated={goToWaterFinder} />
-          
-          <OptionCharts options={ranked} />
+          <OptionCards options={ranked} recommendedKey={recKey} capMLD={scenario.freshwaterCapMLD} />
           <WhyNotPanel />
           <HowWeCalculated />
         </div>
