@@ -1,8 +1,20 @@
-// Temporary screen to check Tailwind. The router replaces this in step 3.
+// Routes for all pages. Owner: P1.
+import { Route, Routes } from 'react-router-dom'
+import CoolingOptimizer from './pages/CoolingOptimizer'
+import Dashboard from './pages/Dashboard'
+import Scorecard from './pages/Scorecard'
+import WaterFinder from './pages/WaterFinder'
+import AppShell from './ui/AppShell'
+
 export default function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100">
-      <h1 className="text-4xl font-bold text-emerald-500">AquaCompute</h1>
-    </main>
+    <AppShell>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/cooling" element={<CoolingOptimizer />} />
+        <Route path="/water-finder" element={<WaterFinder />} />
+        <Route path="/scorecard" element={<Scorecard />} />
+      </Routes>
+    </AppShell>
   )
 }

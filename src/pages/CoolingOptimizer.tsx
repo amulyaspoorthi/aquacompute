@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { InputsPanel } from "../features/cooling/InputsPanel";
 import { KpiRow } from "../features/cooling/KpiRow";
 import { OptionCards } from "../features/cooling/OptionCards";
-import { RecommendationBox } from "../features/cooling/RecommendationBox";
-import { evaluateOptions, rankOptions, useScenario } from "../features/cooling/imports";
 import { OptionCharts } from "../features/cooling/Charts";
 import { HowWeCalculated, WhyNotPanel } from "../features/cooling/InfoPanels";
+import { RecommendationBox } from "../features/cooling/RecommendationBox";
+import { evaluateOptions, rankOptions, useScenario } from "../features/cooling/imports";
+
 export default function CoolingOptimizer() {
   const { scenario, update } = useScenario(); // called once, passed down as props
 
@@ -20,7 +21,7 @@ export default function CoolingOptimizer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recKey, scenario.selectedOptionKey]);
 
-  // TEMPORARY: replace with navigate("/water-finder") once P1's router exists
+  // TEMPORARY: replace with navigate("/water-finder") once the router is connected
   const goToWaterFinder = () => alert("Water Finder is not connected yet");
 
   return (
