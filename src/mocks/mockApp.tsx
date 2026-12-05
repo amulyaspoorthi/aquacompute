@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { Range, Scenario } from "./types";
 
 // Placeholder defaults. Real defaults come from P1's assumptions.json.
+// TEST VERSION: assumedTreatedSupplyMLD is 5. Change it back to null before you commit.
 const DEFAULT: Scenario = {
   mode: "new-facility", clusterId: "whitefield", itMW: 20, avgLoadPct: 0.7,
   freshwaterConstraint: "medium", freshwaterCapMLD: null, priority: "balanced",
